@@ -23,7 +23,7 @@
   padding: 0px 10px;
   margin-bottom: 15px;
   width: 200px;
-  height: 375px;
+  min-height: 450px;
   border-radius: 50px;
   margin: 10px;
 }

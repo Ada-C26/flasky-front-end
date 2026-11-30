@@ -15,7 +15,7 @@ const Cat = ({ id, name, color, personality, caretaker, petCount, onPet, onUnreg
         <h3>Caretaker: {caretaker}</h3>
         <h3># of Pets: {petCount}</h3>
 				<button onClick={(event) => increasePets()}>Pet</button> 
-        <button onClick={(event) => onUnregister(id)}>Delete Cat</button> 
+        <button onClick={(event) => onUnregister(id)}>Unregister Cat</button> 
 			</li>
 		</>
     );
