@@ -4,6 +4,7 @@ import DATA from './data';
 import CatList  from './components/CatList';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import NewCatForm from './components/NewCatForm';
 
 const petCat = cat => {
   return { ...cat, petCount: cat.petCount + 1};
@@ -20,7 +21,7 @@ const convertFromAPI = apiCat => {
   const newCat = {
     ...apiCat,
     caretaker: apiCat.caretaker ? apiCat.caretaker : 'Unknown',
-    caretakerId: apiCat.caretaker_id ? apiCat.caretker_id : null,
+    caretakerId: apiCat.caretaker_id ? apiCat.caretaker_id : null,
     petCount: apiCat.pet_count
   };
 
@@ -35,6 +36,13 @@ const petCatAPI= (id) => {
 
 const unregisterCatAPI = (id) => {
   return axios.delete(`${kbaseURL}/cats/${id}`);
+};
+
+const createCatAPI = (data) => {
+  return axios.post(`${kbaseURL}/cats`, data)
+  .then((result) => {
+    return convertFromAPI(result.data);
+  });
 };
 
 function App() {
@@ -72,6 +80,14 @@ function App() {
       });
   };
 
+  const handleNewCat = (data) => {
+    createCatAPI(data)
+      .then(newCat => {
+        setCatData(catData => [...catData, newCat]);
+      });
+  };
+
+
   const totalPetTally = calcTotalPets(catData);
 
   
@@ -81,6 +97,7 @@ function App() {
   return (
     <>
       <h2> Total Number of Pets Across All Kitties: { totalPetTally} </h2>
+      <NewCatForm onNewCat={handleNewCat} />
       <CatList cats={catData} onPetCat={handlePetCat} onUnregisterCat={unregisterCat}/>
     </>
   );
